@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru"><head><title>Личный кабинет — МЕРА</title><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1.0" name="viewport"/><link href="img/logo.svg" rel="icon" type="image/svg+xml"/><link href="css/style.css" rel="stylesheet"/></head><body><header class="site-header">
+<div class="container site-header__inner">
+<a class="logo" href="index.html">
+<img alt="Логотип магазина МЕРА: кресло над линейкой" class="logo__image" height="44" src="img/logo.svg" width="44"/>
+<span class="logo__text"><span class="logo__title">МЕРА</span><span class="logo__subtitle">мебель по размеру</span></span>
+</a>
+<nav aria-label="Основное меню" class="main-nav">
+<ul class="main-nav__list">
+<li><a class="main-nav__link" href="index.html">Главная</a></li>
+<li><a class="main-nav__link" href="catalog.html">Каталог</a></li>
+<li><a class="main-nav__link" href="product.html?id=1">Товар недели</a></li>
+<li><a class="main-nav__link" href="cart.html">Корзина <span class="cart-count" data-cart-count="">0</span></a></li>
+<li><a class="main-nav__link" href="contacts.html">Контакты</a></li>
+<li><a class="main-nav__link" href="planner.html">Конструктор</a></li><li><a aria-current="page" class="main-nav__link" href="account.html">Кабинет</a></li></ul>
+</nav>
+</div>
+</header>
+<div class="container back-row"><a class="back-link" href="index.html"><span aria-hidden="true">←</span> Назад</a></div><main class="section"><div class="container"><h1>Личный кабинет</h1>
+<p class="section__lead">Войдите, чтобы сохранить корзину и проекты расстановки мебели на сервере.</p>
+<section aria-label="Авторизация" class="account-grid" hidden id="auth-panel">
+<form class="account-form" id="register-form"><h2>Регистрация</h2>
+<div class="field"><label class="field__label" for="reg-name">Ваше имя</label><input autocomplete="name" class="field__input" type="text" id="reg-name" maxlength="80" minlength="2" name="name" required=""/></div>
+<div class="field"><label class="field__label" for="reg-email">Электронная почта</label><input autocomplete="email" class="field__input" id="reg-email" name="email" required="" type="email"/></div>
+<div class="field"><label class="field__label" for="reg-password">Пароль (не менее 10 символов)</label><input autocomplete="new-password" class="field__input" id="reg-password" maxlength="128" minlength="10" name="password" required="" type="password"/></div>
+<button class="button" type="submit">Зарегистрироваться</button></form>
+<form class="account-form" id="login-form"><h2>Вход</h2>
+<div class="field"><label class="field__label" for="login-email">Электронная почта</label><input autocomplete="email" class="field__input" id="login-email" name="email" required="" type="email"/></div>
+<div class="field"><label class="field__label" for="login-password">Пароль</label><input autocomplete="current-password" class="field__input" id="login-password" name="password" required="" type="password"/></div>
+<button class="button" type="submit">Войти</button></form>
+</section>
+<p aria-live="polite" class="field__error" id="account-message"></p>
+<section class="account-form" hidden id="profile-panel"><h2>Профиль</h2><p>Вы вошли как <strong id="profile-name"></strong> (<span id="profile-email"></span>).</p>
+<p>Ваша корзина сохраняется в базе данных. Можно вернуться к ней с другого браузера после входа.</p>
+<p><a class="button button--secondary" id="admin-link" hidden href="admin.html">Управление магазином</a></p><p><a href="catalog.html?favorites=1">Моё избранное →</a></p><h3>Мои заказы</h3><div id="order-history"></div>
+<details><summary>Сменить пароль</summary>
+<form id="password-form">
+<label>Текущий пароль<input class="field__input" name="current_password" type="password" autocomplete="current-password" maxlength="128" required></label>
+<label>Новый пароль, от 10 символов<input class="field__input" name="new_password" type="password" autocomplete="new-password" minlength="10" maxlength="128" required></label>
+<label>Повторите новый пароль<input class="field__input" name="repeat" type="password" autocomplete="new-password" minlength="10" maxlength="128" required></label>
+<p>После смены пароля потребуется войти заново на всех устройствах.</p>
+<button class="button" type="submit">Сменить пароль</button><p id="password-message" role="status"></p>
+</form></details>
+<h3>Сохранённые планы комнаты</h3><ul class="saved-plans" id="saved-plans"></ul><p id="profile-status" role="status"></p>
+<div class="button-row"><a class="button" href="planner.html">Создать новый план</a><button class="button button--secondary" id="logout-button" type="button">Выйти</button></div>
+</section></div></main><footer class="site-footer">
+<div class="container site-footer__inner">
+<div>
+<p class="site-footer__title">МЕРА</p>
+<p>Мебель, которая встанет на своё место.</p>
+<p>© 2026 Магазин мебели «МЕРА»</p>
+</div>
+<address>
+<p>Санкт-Петербург, ул. Мебельная, д. 12, корп. 1</p>
+<p><a href="tel:+78125551420">+7 (812) 555‑14‑20</a></p>
+<p><a href="mailto:info@mera-mebel.ru">info@mera-mebel.ru</a></p>
+</address>
+<nav aria-label="Меню в подвале">
+<ul class="site-footer__list">
+<li><a href="index.html">Главная</a></li>
+<li><a href="catalog.html">Каталог</a></li>
+<li><a href="product.html?id=1">Товар недели</a></li>
+<li><a href="cart.html">Корзина</a></li>
+<li><a href="contacts.html">Контакты</a></li>
+<li><a href="planner.html">Конструктор</a></li><li><a href="account.html">Кабинет</a></li></ul>
+</nav>
+</div>
+</footer><script defer="" src="js/products.js"></script><script defer="" src="js/common.js"></script><script defer="" src="js/auth.js"></script><script defer="" src="js/account.js"></script></body></html>

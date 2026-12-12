@@ -1,0 +1,16 @@
+# Development / local demonstration: http://127.0.0.1:8000
+services:
+  web:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    environment:
+      DB_PATH: /app/data/mera.sqlite3
+      COOKIE_SECURE: "false"
+    volumes:
+      - mera_data:/app/data
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+volumes:
+  mera_data:

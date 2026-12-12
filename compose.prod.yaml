@@ -1,0 +1,41 @@
+# Production: public HTTP->HTTPS and HTTPS via Caddy / Let's Encrypt.
+# Requires real DNS, public IPv4 or IPv6, ports 80 and 443, and .env.
+services:
+  web:
+    build: .
+    environment:
+      DB_PATH: /app/data/mera.sqlite3
+      COOKIE_SECURE: "true"
+    expose:
+      - "8000"
+    volumes:
+      - mera_data:/app/data
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    networks:
+      - private_net
+  caddy:
+    image: caddy:2.10.2-alpine
+    environment:
+      DOMAIN: ${DOMAIN:?Enter a real domain in .env}
+      ACME_EMAIL: ${ACME_EMAIL:?Enter ACME_EMAIL in .env}
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - web
+    restart: unless-stopped
+    networks:
+      - private_net
+networks:
+  private_net:
+volumes:
+  mera_data:
+  caddy_data:
+  caddy_config:
