@@ -1,5 +1,7 @@
 # МЕРА — учебный магазин мебели
 
+Вариант № 6. Проверка того, помещается ли мебель в заданные размеры комнаты.
+
 [Сайт](https://mera-mebel.onrender.com/) · [API](https://mera-mebel.onrender.com/docs)
 
 Каталог из 28 моделей, поиск по цвету, названию и материалу, галереи, избранное, корзина и заказы. Конструктор сохраняет планы с проёмами и покрытием пола, экспортирует PNG. Оплата при получении моделируется. Используйте вымышленные данные.
@@ -47,3 +49,38 @@
 ## Проверка
 
 В отдельном окружении без DATABASE_URL выполните python -m pip install -r requirements-dev.txt и python -m pytest -q. Тесты используют временную SQLite.
+
+
+## Проверка практических работ
+
+[Техническое задание и макет](docs/tz.md) · [Схемы API](https://mera-mebel.onrender.com/docs)
+
+Для тестового аккаунта откройте «Кабинет», укажите вымышленное имя, свободную почту вида demo123@example.org и собственный пароль длиной от 10 символов. Общие пароли не публикуются. Альтернативный способ создать отдельную запись в локальной SQLite из PowerShell после установки зависимостей
+
+    $env:DEMO_NAME = 'Демонстрация'
+    $env:DEMO_EMAIL = 'demo123@example.org'
+    $env:DEMO_PASSWORD = [guid]::NewGuid().ToString()
+    python -m scripts.create_test_user
+    $env:DEMO_PASSWORD
+    Remove-Item Env:DEMO_PASSWORD
+
+Сохраните выведенный пароль у себя. Скрипт не меняет существующую запись. Войдите с этими данными, добавьте мебель, сохраните план, оформите заказ и проверьте историю. Для проверки гостевого заказа нужна новая регистрация с той же почтой на том же устройстве.
+
+## Схема данных
+
+Поля сгруппированы по типам SQLite. Размеры заданы в сантиметрах, суммы в рублях, логические флаги представлены числами 0 и 1. Даты хранятся текстом. В PostgreSQL для автоматически назначаемых идентификаторов используется SERIAL.
+
+| Таблица | INTEGER | TEXT | Первичный ключ | Внешние ключи |
+| --- | --- | --- | --- | --- |
+| cart_items | user_id, product_id, quantity | — | user_id, product_id | product_id → products.id, user_id → users.id |
+| favorites | user_id, product_id | — | user_id, product_id | product_id → products.id, user_id → users.id |
+| feedback | id | name, phone, email, topic, message, created_at | id | — |
+| guest_claims | order_id | token_hash, expires_at | order_id | order_id → orders.id |
+| interiors | plan_id | settings | plan_id | plan_id → plans.id |
+| order_items | order_id, product_id, price, quantity | name | order_id, product_id | product_id → products.id, order_id → orders.id |
+| order_services | order_id, floor, elevator, lifting, assembly | delivery_date | order_id | order_id → orders.id |
+| orders | id, user_id, subtotal, delivery, total | number, request_id, fingerprint, customer, phone, email, address, comment, payment, status, created_at | id | user_id → users.id |
+| plans | id, user_id, room_width, room_length, room_height | name, items_json, created_at | id | user_id → users.id |
+| products | id, price, width, depth, height, warranty | name, category, material, color, country, image, alt, description | id | — |
+| sessions | id, user_id | token_hash, csrf_token, expires_at | id | user_id → users.id |
+| users | id | name, email, password_hash, created_at | id | — |
